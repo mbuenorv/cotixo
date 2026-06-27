@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cotixo · Compara y asegúrate en minutos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --salmon:#FF7E71;
+  --salmon-deep:#F2604F;
+  --salmon-soft:#FFE9E3;
+  --salmon-softer:#FFF5F2;
+  --ink:#221F2A;
+  --ink-soft:#6E6A7A;
+  --gray-bg:#F4F4F6;
+  --gray-2:#ECECEF;
+  --line:#E7E6EC;
+  --white:#fff;
+  --green:#2BB673;
+  --gold:#FFB23E;
+  --shadow:0 14px 38px rgba(40,30,40,.10);
+  --shadow-sm:0 6px 18px rgba(40,30,40,.07);
+  --r:18px;
+  --r-lg:26px;
+  --r-xl:34px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-weight:600;font-size:16px;border:none;cursor:pointer;border-radius:100px;padding:14px 26px;transition:.2s;white-space:nowrap}
+.btn-primary{background:var(--salmon);color:#fff;box-shadow:0 8px 20px rgba(242,96,79,.30)}
+.btn-primary:hover{background:var(--salmon-deep);transform:translateY(-2px);box-shadow:0 12px 26px rgba(242,96,79,.38)}
+.btn-ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn-ghost:hover{border-color:var(--salmon);color:var(--salmon-deep)}
+.btn-lg{padding:17px 34px;font-size:17px}
+.btn-block{width:100%}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--salmon-soft);color:var(--salmon-deep);font-weight:600;font-size:13px;padding:7px 14px;border-radius:100px}
+
+/* ---------- NAV ---------- */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:25px;letter-spacing:-.5px}
+.logo .dot{color:var(--salmon)}
+.logo svg{width:30px;height:30px}
+.nav-links{display:flex;align-items:center;gap:30px;font-weight:500;font-size:15px}
+.nav-links a{color:var(--ink-soft);transition:.15s}
+.nav-links a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-right .login{font-weight:600;font-size:15px;color:var(--ink)}
+.hamb{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.hamb span{width:24px;height:2.5px;background:var(--ink);border-radius:2px}
+@media(max-width:900px){
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px 0;border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 22px;width:100%}
+  .nav-right .login{display:none}
+  .hamb{display:flex}
+}
+
+/* ---------- HERO ---------- */
+.hero{background:linear-gradient(170deg,var(--salmon-softer) 0%,#fff 78%);padding:74px 0 70px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:55px;line-height:1.04;font-weight:800;letter-spacing:-1.4px;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--salmon)}
+.hero .lead{font-size:20px;color:var(--ink-soft);max-width:480px;margin-bottom:30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-trust{display:flex;align-items:center;gap:18px;margin-top:28px;flex-wrap:wrap}
+.stars{color:var(--gold);font-size:16px;letter-spacing:2px}
+.hero-trust small{color:var(--ink-soft);font-size:13.5px}
+/* floating quote card */
+.float-card{background:#fff;border-radius:var(--r-xl);box-shadow:var(--shadow);padding:24px;position:relative;border:1px solid var(--line)}
+.float-card .fc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.float-card .fc-head b{font-size:16px}
+.float-card .fc-sub{font-size:12.5px;color:var(--ink-soft);margin-bottom:16px}
+.fc-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;margin-bottom:8px;border:1px solid var(--line);transition:.2s}
+.fc-row.best{border-color:var(--salmon);background:var(--salmon-softer);box-shadow:0 6px 16px rgba(242,96,79,.12)}
+.fc-mono{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px;flex-shrink:0}
+.fc-row .nm{font-weight:600;font-size:14px;flex:1}
+.fc-row .nm span{display:block;font-weight:500;font-size:11.5px;color:var(--ink-soft)}
+.fc-row .pr{font-weight:700;font-size:15px;text-align:right}
+.fc-row .pr span{display:block;font-weight:500;font-size:10.5px;color:var(--ink-soft)}
+.fc-badge{position:absolute;top:-13px;right:20px;background:var(--green);color:#fff;font-size:11.5px;font-weight:600;padding:5px 13px;border-radius:100px;box-shadow:0 6px 14px rgba(43,182,115,.3)}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero h1{font-size:40px}
+  .hero .lead{font-size:18px}
+  .hero{padding:48px 0 50px}
+}
+
+/* ---------- SECTION generic ---------- */
+section{padding:74px 0}
+.sec-head{text-align:center;max-width:660px;margin:0 auto 48px}
+.sec-head h2{font-size:38px;font-weight:800;letter-spacing:-1px;margin-bottom:14px}
+.sec-head p{font-size:18px;color:var(--ink-soft)}
+@media(max-width:860px){section{padding:52px 0}.sec-head h2{font-size:30px}}
+
+/* products */
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 24px;cursor:pointer;transition:.22s;position:relative;overflow:hidden}
+.prod:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+.prod .ic{width:58px;height:58px;border-radius:16px;background:var(--salmon-soft);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.prod .ic svg{width:30px;height:30px;stroke:var(--salmon-deep)}
+.prod h3{font-size:20px;font-weight:700;margin-bottom:6px}
+.prod p{font-size:14px;color:var(--ink-soft);margin-bottom:16px;min-height:40px}
+.prod .from{font-size:13px;color:var(--ink-soft)}
+.prod .from b{color:var(--salmon-deep);font-size:17px}
+.prod .go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:var(--salmon-deep);font-weight:600;font-size:14px}
+.bundle-ad{margin-top:30px;background:linear-gradient(100deg,var(--salmon) 0%,var(--salmon-deep) 100%);color:#fff;border-radius:var(--r-lg);padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.bundle-ad b{font-size:19px}
+.bundle-ad p{opacity:.92;font-size:14.5px;margin-top:3px}
+.bundle-ad .btn{background:#fff;color:var(--salmon-deep)}
+@media(max-width:980px){.prod-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.prod-grid{grid-template-columns:1fr}.prod p{min-height:0}}
+
+/* how */
+.how{background:var(--gray-bg)}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.step{background:#fff;border-radius:var(--r-lg);padding:34px 28px;text-align:center;position:relative}
+.step .n{width:46px;height:46px;border-radius:50%;background:var(--salmon);color:#fff;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{font-size:14.5px;color:var(--ink-soft)}
+@media(max-width:780px){.how-grid{grid-template-columns:1fr}}
+
+/* insurers */
+.ins-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.ins-chip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;transition:.2s}
+.ins-chip:hover{box-shadow:var(--shadow-sm);transform:translateY(-3px)}
+.ins-mono{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px}
+.ins-chip small{font-size:12px;font-weight:600;color:var(--ink-soft);text-align:center}
+@media(max-width:860px){.ins-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.ins-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* stats band */
+.band{background:linear-gradient(120deg,#2A2535,#3a3348);color:#fff;border-radius:var(--r-xl);padding:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.band .big{font-size:42px;font-weight:800;color:var(--salmon)}
+.band small{color:#c9c6d4;font-size:14px}
+@media(max-width:780px){.band{grid-template-columns:repeat(2,1fr);padding:34px;gap:28px}}
+
+/* testimonial */
+.tcards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:26px}
+.tcard .stars{font-size:14px;margin-bottom:12px}
+.tcard p{font-size:15px;margin-bottom:16px}
+.tcard .who{display:flex;align-items:center;gap:11px}
+.tcard .av{width:40px;height:40px;border-radius:50%;background:var(--salmon-soft);color:var(--salmon-deep);display:flex;align-items:center;justify-content:center;font-weight:700}
+.tcard .who b{font-size:14px;display:block}
+.tcard .who small{font-size:12.5px;color:var(--ink-soft)}
+@media(max-width:820px){.tcards{grid-template-columns:1fr}}
+
+/* CTA strip + newsletter */
+.cta-final{background:var(--salmon-softer);text-align:center}
+.news{max-width:520px;margin:22px auto 0;display:flex;gap:10px}
+.news input{flex:1;border:2px solid var(--line);border-radius:100px;padding:14px 20px;font-family:inherit;font-size:15px;outline:none}
+.news input:focus{border-color:var(--salmon)}
+#newsMsg{font-size:14px;color:var(--green);font-weight:600;margin-top:12px;min-height:20px}
+@media(max-width:520px){.news{flex-direction:column}.news .btn{width:100%}}
+
+/* footer */
+footer{background:#1F1B28;color:#cfcbd9;padding:56px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;margin-bottom:40px}
+.foot-grid h4{color:#fff;font-size:14px;margin-bottom:16px;letter-spacing:.3px}
+.foot-grid a{display:block;color:#a9a4b8;font-size:13.5px;margin-bottom:10px;transition:.15s}
+.foot-grid a:hover{color:#fff}
+.foot-logo{font-weight:800;font-size:24px;color:#fff;margin-bottom:14px}
+.foot-logo .dot{color:var(--salmon)}
+.socials{display:flex;gap:12px;margin-top:18px}
+.socials a{width:38px;height:38px;border-radius:50%;background:#312b3d;display:flex;align-items:center;justify-content:center}
+.socials svg{width:17px;height:17px;fill:#cfcbd9}
+.socials a:hover{background:var(--salmon)}
+.foot-bottom{border-top:1px solid #322c3e;padding-top:22px;font-size:12px;color:#827d92;line-height:1.7}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+/* ============ QUOTE FLOW OVERLAY ============ */
+.flow{position:fixed;inset:0;z-index:200;background:var(--gray-bg);display:none;flex-direction:column}
+.flow.open{display:flex}
+.flow-top{background:#fff;border-bottom:1px solid var(--line);flex-shrink:0}
+.flow-top-inner{max-width:760px;margin:0 auto;padding:0 22px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.flow-top .logo{font-size:21px}
+.flow-x{background:var(--gray-bg);border:none;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px;color:var(--ink-soft);display:flex;align-items:center;justify-content:center}
+.flow-x:hover{background:var(--gray-2)}
+.progress{height:5px;background:var(--gray-2)}
+.progress .bar{height:100%;background:var(--salmon);width:0;transition:width .35s ease;border-radius:0 4px 4px 0}
+.flow-scroll{flex:1;overflow-y:auto;padding:38px 22px 130px}
+.flow-body{max-width:620px;margin:0 auto}
+.assistant{display:flex;gap:13px;margin-bottom:26px;align-items:flex-start}
+.assistant .ava{width:46px;height:46px;border-radius:50%;background:var(--salmon);flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(242,96,79,.3)}
+.assistant .ava svg{width:26px;height:26px}
+.bubble{background:#fff;border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:15px 18px;box-shadow:var(--shadow-sm)}
+.bubble h2{font-size:21px;font-weight:700;letter-spacing:-.3px;margin-bottom:3px;line-height:1.25}
+.bubble p{font-size:14.5px;color:var(--ink-soft)}
+
+/* form controls */
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px}
+.field input,.field select{width:100%;border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-family:inherit;font-size:15.5px;outline:none;background:#fff;transition:.15s;color:var(--ink)}
+.field input:focus,.field select:focus{border-color:var(--salmon)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+
+/* option cards (ramo / account / segmented) */
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:18px;padding:20px;cursor:pointer;transition:.16s;display:flex;align-items:center;gap:14px;position:relative}
+.opt:hover{border-color:var(--salmon)}
+.opt.sel{border-color:var(--salmon);background:var(--salmon-softer)}
+.opt .oic{width:46px;height:46px;border-radius:13px;background:var(--salmon-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.opt .oic svg{width:25px;height:25px;stroke:var(--salmon-deep)}
+.opt b{font-size:16px;display:block}
+.opt small{font-size:12.5px;color:var(--ink-soft)}
+.opt .chk{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center}
+.opt.sel .chk{background:var(--salmon);border-color:var(--salmon)}
+.opt.sel .chk:after{content:'';width:6px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-top:-2px}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg .sg{border:2px solid var(--line);background:#fff;border-radius:13px;padding:12px 18px;cursor:pointer;font-weight:600;font-size:14.5px;transition:.15s}
+.seg .sg:hover{border-color:var(--salmon)}
+.seg .sg.sel{border-color:var(--salmon);background:var(--salmon);color:#fff}
+.flow-note{background:var(--salmon-soft);color:var(--salmon-deep);border-radius:14px;padding:13px 16px;font-size:13.5px;font-weight:500;display:flex;gap:9px;align-items:center;margin-top:4px}
+
+/* flow footer nav */
+.flow-foot{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:14px 22px}
+.flow-foot-inner{max-width:620px;margin:0 auto;display:flex;gap:12px;justify-content:space-between;align-items:center}
+.flow-foot .back{background:none;border:none;color:var(--ink-soft);font-weight:600;font-size:15px;cursor:pointer;padding:10px}
+.flow-foot .back:hover{color:var(--ink)}
+
+/* ===== RESULTS ===== */
+.res-head{text-align:center;margin-bottom:8px}
+.res-head h2{font-size:27px;font-weight:800;letter-spacing:-.5px}
+.res-head p{color:var(--ink-soft);font-size:15px;margin-top:4px}
+.res-bundle{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;font-weight:600;font-size:13.5px;padding:8px 16px;border-radius:100px;margin:14px auto 0}
+.res-tabs{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:24px 0 10px}
+.res-tab{border:2px solid var(--line);background:#fff;border-radius:100px;padding:9px 18px;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:.15s}
+.res-tab.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.res-sort{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin:14px 0 16px;font-size:13.5px;color:var(--ink-soft)}
+.res-sort select{border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-family:inherit;font-weight:600;font-size:13.5px;color:var(--ink);outline:none;cursor:pointer}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;margin-bottom:14px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;transition:.2s;position:relative}
+.qcard:hover{box-shadow:var(--shadow);border-color:transparent}
+.qcard.top{border-color:var(--salmon);box-shadow:0 8px 22px rgba(242,96,79,.13)}
+.qbadge{position:absolute;top:-11px;left:22px;background:var(--salmon);color:#fff;font-size:11.5px;font-weight:600;padding:4px 12px;border-radius:100px}
+.qbadge.rate{background:var(--gold);left:auto;right:22px}
+.q-left{display:flex;align-items:center;gap:14px}
+.q-mono{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex-shrink:0}
+.q-name b{font-size:16.5px;display:block;line-height:1.2}
+.q-name .rt{color:var(--gold);font-size:13px;letter-spacing:1px}
+.q-name .rt small{color:var(--ink-soft);letter-spacing:0;margin-left:3px}
+.q-mid{display:flex;flex-direction:column;gap:7px;min-width:0}
+.q-plan{font-weight:600;font-size:14px}
+.q-chips{display:flex;flex-wrap:wrap;gap:6px}
+.q-chips span{background:var(--gray-bg);color:var(--ink-soft);font-size:11.5px;font-weight:500;padding:4px 9px;border-radius:7px}
+.q-det{font-size:12px;color:var(--ink-soft)}
+.q-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.q-price b{font-size:23px;font-weight:800;color:var(--ink)}
+.q-price .mo{font-size:12.5px;color:var(--ink-soft);font-weight:500}
+.q-price .yr{font-size:11.5px;color:var(--ink-soft)}
+.q-right .btn{padding:11px 22px;font-size:14.5px}
+@media(max-width:720px){
+  .qcard{grid-template-columns:1fr;gap:14px}
+  .q-right{text-align:left;align-items:stretch;flex-direction:row;justify-content:space-between}
+  .q-right .btn{align-self:center}
+}
+
+/* confirm */
+.confirm{text-align:center;max-width:540px;margin:10px auto}
+.confirm .ok{width:84px;height:84px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;box-shadow:0 12px 26px rgba(43,182,115,.32)}
+.confirm .ok svg{width:42px;height:42px;stroke:#fff}
+.confirm h2{font-size:28px;font-weight:800;letter-spacing:-.5px;margin-bottom:10px}
+.confirm>p{color:var(--ink-soft);font-size:16px;margin-bottom:26px}
+.summary{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;text-align:left;margin-bottom:24px}
+.summary .sr{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.summary .sr:last-child{border:none}
+.summary .sr span{color:var(--ink-soft)}
+.summary .sr b{font-weight:600}
+.confirm .cbtns{display:flex;gap:12px;flex-direction:column}
+.lead-note{font-size:12.5px;color:var(--ink-soft);margin-top:18px;background:var(--gray-bg);border-radius:12px;padding:12px 14px}
+.demo-flag{font-size:11.5px;color:var(--ink-soft);text-align:center;margin-top:30px;opacity:.8}
+/* ---- sketch illustrations ---- */
+.ill{display:block;overflow:visible}
+.hero .wrap{position:relative;z-index:1}
+.hero-bg-dood{position:absolute;left:-26px;bottom:-18px;width:240px;opacity:.10;z-index:0;pointer-events:none}
+.hero-visual{position:relative}
+.hv-umb{position:absolute;top:-30px;left:-14px;width:58px;z-index:4;transform:rotate(-12deg)}
+.hv-sp{position:absolute;z-index:4}
+.hv-sp1{top:-4px;right:27%;width:24px}
+.hv-sp2{bottom:34px;left:-18px;width:18px}
+.prod .prod-ill{height:96px;display:flex;align-items:flex-end;justify-content:flex-start;margin-bottom:14px}
+.prod .prod-ill .ill{height:90px;width:auto;transition:.25s}
+.prod:hover .prod-ill .ill{transform:translateY(-4px) rotate(-2deg)}
+.step-no{position:absolute;top:16px;left:16px;width:30px;height:30px;border-radius:50%;background:var(--salmon-soft);color:var(--salmon-deep);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.step-ill{height:90px;display:flex;align-items:center;justify-content:center;margin:6px 0 14px}
+.step-ill .ill{height:86px;width:auto}
+.bundle-ad .ba-ill{width:58px;height:auto;flex-shrink:0}
+@media(max-width:1080px){.hero-bg-dood{display:none}}
+@media(max-width:860px){.hv-umb{left:4px;top:-24px;width:50px}.hv-sp2{display:none}.bundle-ad .ba-ill{display:none}}
+</style>
+</head>
+<body>
+
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<filter id="rough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C7 2 3 6 3 11c0 1 .3 1 1 1h16c.7 0 1 0 1-1 0-5-4-9-9-9Z" fill="#FF7E71"/><path d="M12 12v7a2.5 2.5 0 0 0 5 0" stroke="#221F2A" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+      cotixo<span class="dot">.</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#seguros" onclick="closeMenu()">Seguros</a>
+      <a href="#como" onclick="closeMenu()">Cómo funciona</a>
+      <a href="#aseguradoras" onclick="closeMenu()">Aseguradoras</a>
+      <a href="#opiniones" onclick="closeMenu()">Opiniones</a>
+    </nav>
+    <div class="nav-right">
+      <a class="login" href="#" onclick="alert('Demo: aquí iría el inicio de sesión de clientes.');return false;">Iniciar sesión</a>
+      <button class="btn btn-primary" onclick="openFlow()">Cotizar gratis</button>
+      <button class="hamb" onclick="toggleMenu()" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <svg class="hero-bg-dood" viewBox="0 0 120 96" fill="none" stroke="#F2604F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="48" width="60" height="40" rx="4"/><path d="M22 51 L60 22 L98 51"/><rect x="53" y="64" width="15" height="24" rx="2"/><rect x="36" y="56" width="13" height="13" rx="2"/></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">⚡ Compara +13 aseguradoras en un solo lugar</span>
+      <h1 style="margin-top:18px">Olvida todo lo que sabías sobre <em>contratar un seguro</em></h1>
+      <p class="lead">Responde unas preguntas, compara precios de las mejores aseguradoras de México en tiempo real y contrata la que más te convenga. Sin filas, sin letras chiquitas.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" onclick="openFlow()">Cotiza en 2 minutos</button>
+        <button class="btn btn-ghost btn-lg" onclick="document.getElementById('como').scrollIntoView()">¿Cómo funciona?</button>
+      </div>
+      <div class="hero-trust">
+        <div><span class="stars">★★★★★</span></div>
+        <small><b style="color:var(--ink)">4.8/5</b> · +50,000 personas cotizaron este mes</small>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="hv-umb ill" viewBox="0 0 80 92"><g filter="url(#rough)" fill="none" stroke="#221F2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 44 C8 24 24 12 40 12 C56 12 72 24 72 44 C66 39 62 39 56 44 C50 39 46 39 40 44 C34 39 30 39 24 44 C18 39 14 39 8 44 Z" fill="#FF7E71"/><path d="M40 12 V6"/><path d="M40 44 V74 Q40 82 32 82 Q26 82 26 77"/></g></svg>
+      <svg class="hv-sp hv-sp1" viewBox="0 0 30 30"><g filter="url(#rough)" fill="#FF7E71" stroke="none"><path d="M15 2 Q17 12 27 15 Q17 18 15 28 Q13 18 3 15 Q13 12 15 2 Z"/></g></svg>
+      <svg class="hv-sp hv-sp2" viewBox="0 0 30 30"><g filter="url(#rough)" fill="#FFB23E" stroke="none"><path d="M15 2 Q17 12 27 15 Q17 18 15 28 Q13 18 3 15 Q13 12 15 2 Z"/></g></svg>
+      <div class="float-card">
+        <div class="fc-badge">Mejor precio ✓</div>
+        <div class="fc-head"><b>Seguro de Auto</b><span class="stars" style="font-size:13px">★★★★★</span></div>
+        <div class="fc-sub">Comparando 11 aseguradoras · cobertura amplia</div>
+        <div class="fc-row best">
+          <div class="fc-mono" style="background:#0a3aa6">Q</div>
+          <div class="nm">Quálitas<span>Cobertura amplia</span></div>
+          <div class="pr">$1,090<span>al mes</span></div>
+        </div>
+        <div class="fc-row">
+          <div class="fc-mono" style="background:#0b8a3d">HDI</div>
+          <div class="nm">HDI Seguros<span>Cobertura amplia</span></div>
+          <div class="pr">$1,180<span>al mes</span></div>
+        </div>
+        <div class="fc-row">
+          <div class="fc-mono" style="background:#e10600">GNP</div>
+          <div class="nm">GNP Seguros<span>Cobertura amplia</span></div>
+          <div class="pr">$1,260<span>al mes</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section id="seguros">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>¿Qué quieres asegurar?</h2>
+      <p>Elige un seguro y obtén cotizaciones reales en segundos. Combina varios y ahorra con descuentos por paquete.</p>
+    </div>
+    <div class="prod-grid">
+      <div class="prod" onclick="openFlow('auto')">
+        <div class="prod-ill"><svg class="ill" viewBox="0 0 130 84"><g filter="url(#rough)" fill="none" stroke="#221F2A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 62 C18 52 24 48 32 47 L44 46 C50 32 58 28 66 28 C80 28 88 36 92 47 L104 49 C112 50 114 55 114 62 Z" fill="#FFE9E3"/><path d="M52 46 C56 36 62 33 68 33 C76 33 84 38 88 47"/><path d="M70 33 L72 46"/><circle cx="38" cy="64" r="12" fill="#fff"/><circle cx="92" cy="64" r="12" fill="#fff"/><circle cx="38" cy="64" r="4" fill="#221F2A" stroke="none"/><circle cx="92" cy="64" r="4" fill="#221F2A" stroke="none"/><circle cx="108" cy="56" r="2.6" fill="#FF7E71" stroke="none"/></g></svg></div>
+        <h3>Auto</h3>
+        <p>Protege tu coche, a tus pasajeros y a terceros.</p>
+        <div class="from">Desde <b>$690</b>/mes</div>
+        <div class="go">Cotizar →</div>
+      </div>
+      <div class="prod" onclick="openFlow('hogar')">
+        <div class="prod-ill"><svg class="ill" viewBox="0 0 120 96"><g filter="url(#rough)" fill="none" stroke="#221F2A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 40 L80 26 L86 26 L86 38" fill="#FFE9E3"/><rect x="30" y="48" width="60" height="40" rx="4" fill="#FFE9E3"/><path d="M22 51 L60 22 L98 51" fill="#fff"/><rect x="36" y="56" width="13" height="13" rx="2" fill="#fff"/><path d="M42.5 56 V69 M36 62.5 H49"/><rect x="53" y="64" width="15" height="24" rx="2.5" fill="#fff"/><circle cx="64" cy="77" r="1.6" fill="#221F2A" stroke="none"/></g></svg></div>
+        <h3>Hogar</h3>
+        <p>Cuida tu casa, tus cosas y a tu familia.</p>
+        <div class="from">Desde <b>$210</b>/mes</div>
+        <div class="go">Cotizar →</div>
+      </div>
+      <div class="prod" onclick="openFlow('vida')">
+        <div class="prod-ill"><svg class="ill" viewBox="0 0 120 104"><g filter="url(#rough)" fill="none" stroke="#221F2A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 90 C26 64 28 36 46 32 C55 30 60 38 60 42 C60 38 65 30 74 32 C92 36 94 64 60 90 Z" fill="#FFE9E3"/><path d="M38 58 H50 L55 48 L62 70 L67 58 H82" stroke="#FF7E71" stroke-width="3.4"/></g></svg></div>
+        <h3>Vida</h3>
+        <p>Protege a las personas que más amas.</p>
+        <div class="from">Desde <b>$320</b>/mes</div>
+        <div class="go">Cotizar →</div>
+      </div>
+      <div class="prod" onclick="openFlow('gmm')">
+        <div class="prod-ill"><svg class="ill" viewBox="0 0 120 112"><g filter="url(#rough)" fill="none" stroke="#221F2A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 18 L94 31 V58 C94 82 78 95 60 101 C42 95 26 82 26 58 V31 Z" fill="#FFE9E3"/><path d="M60 47 V75 M46 61 H74" stroke="#FF7E71" stroke-width="6"/></g></svg></div>
+        <h3>Gastos médicos</h3>
+        <p>Atención de calidad cuando más la necesitas.</p>
+        <div class="from">Desde <b>$1,150</b>/mes</div>
+        <div class="go">Cotizar →</div>
+      </div>
+    </div>
+    <div class="bundle-ad">
+      <div>
+        <b>Selecciona más de 1 seguro y ahorra 🎉</b>
+        <p>Arma tu paquete (ej. Auto + Hogar) y obtén beneficios y descuentos de hasta 15%.</p>
+      </div>
+      <svg class="ba-ill" viewBox="0 0 70 82"><g filter="url(#rough)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38 C6 20 20 9 35 9 C50 9 64 20 64 38 C58 33 55 33 49 38 C44 33 41 33 35 38 C29 33 26 33 21 38 C16 33 12 33 6 38 Z" fill="rgba(255,255,255,.22)"/><path d="M35 9 V4"/><path d="M35 38 V66 Q35 74 28 74 Q22 74 22 69"/></g></svg>
+      <button class="btn" onclick="openFlow()">Armar mi paquete</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section id="como" class="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Así de fácil funciona</h2>
+      <p>Tres pasos para encontrar y contratar tu seguro ideal, sin complicaciones.</p>
+    </div>
+    <div class="how-grid">
+      <div class="step"><span class="step-no">1</span><div class="step-ill"><svg class="ill" viewBox="0 0 96 86"><g filter="url(#rough)" fill="none" stroke="#221F2A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14 H80 Q88 14 88 22 V52 Q88 60 80 60 H44 L30 72 V60 H16 Q8 60 8 52 V22 Q8 14 16 14 Z" fill="#FFE9E3"/><path d="M38 31 C38 23 46 21 51 25 C56 29 53 36 47 38 C45 39 45 42 45 45" stroke="#FF7E71" stroke-width="3.4"/><circle cx="45" cy="52" r="2.1" fill="#FF7E71" stroke="none"/></g></svg></div><h3>Responde unas preguntas</h3><p>Cuéntanos qué quieres asegurar. Solo toma un par de minutos, sin papeleo.</p></div>
+      <div class="step"><span class="step-no">2</span><div class="step-ill"><svg class="ill" viewBox="0 0 96 86"><g filter="url(#rough)" fill="none" stroke="#221F2A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="44" width="12" height="28" rx="3.5" fill="#FFE9E3"/><rect x="30" y="32" width="12" height="40" rx="3.5" fill="#FFE9E3"/><rect x="48" y="50" width="12" height="22" rx="3.5" fill="#FFE9E3"/><circle cx="64" cy="30" r="15" fill="#fff" stroke="#FF7E71" stroke-width="3.6"/><path d="M75 41 L86 52" stroke="#FF7E71" stroke-width="4.4"/></g></svg></div><h3>Compara precios reales</h3><p>Te mostramos las cotizaciones de las principales aseguradoras, lado a lado y al instante.</p></div>
+      <div class="step"><span class="step-no">3</span><div class="step-ill"><svg class="ill" viewBox="0 0 90 92"><g filter="url(#rough)" fill="none" stroke="#221F2A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 58 L22 80 L34 73 L40 84" fill="#fff"/><path d="M60 58 L68 80 L56 73 L50 84" fill="#fff"/><circle cx="45" cy="38" r="24" fill="#FFE9E3"/><path d="M34 38 L42 47 L58 29" stroke="#FF7E71" stroke-width="4.6"/></g></svg></div><h3>Elige y contrata</h3><p>Selecciona la que más te guste. Un asesor te contacta para cerrar tu póliza.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSURERS ============ -->
+<section id="aseguradoras">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Las mejores aseguradoras, en un solo lugar</h2>
+      <p>Comparamos en tiempo real a las compañías líderes de México para que tú no tengas que hacerlo.</p>
+    </div>
+    <div class="ins-grid" id="insGrid"></div>
+  </div>
+</section>
+
+<!-- ============ STATS BAND ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <div><div class="big">13</div><small>Aseguradoras comparadas</small></div>
+      <div><div class="big">2 min</div><small>Para cotizar</small></div>
+      <div><div class="big">-15%</div><small>Ahorro por paquete</small></div>
+      <div><div class="big">100%</div><small>En línea y sin costo</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="opiniones" class="how">
+  <div class="wrap">
+    <div class="sec-head"><h2>Miles de mexicanos ya ahorran con cotixo</h2></div>
+    <div class="tcards">
+      <div class="tcard"><div class="stars">★★★★★</div><p>"Comparé mi seguro de auto y bajé $1,800 al año. El proceso fue facilísimo, en serio como pedir una pizza."</p><div class="who"><div class="av">MR</div><div><b>Mariana R.</b><small>CDMX · Seguro de Auto</small></div></div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><p>"Aseguré mi casa y la de mi mamá en el mismo trámite y me dieron descuento por paquete. Súper recomendado."</p><div class="who"><div class="av">JL</div><div><b>Jorge L.</b><small>Monterrey · Hogar</small></div></div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><p>"Por fin entendí qué estaba contratando. Ver todos los precios juntos te quita la duda de si te están viendo la cara."</p><div class="who"><div class="av">AV</div><div><b>Ana V.</b><small>Guadalajara · Gastos médicos</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA + NEWSLETTER ============ -->
+<section class="cta-final">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:26px">
+      <h2>¿List@ para encontrar tu mejor seguro?</h2>
+      <p>Cotiza gratis ahora. No pedimos tarjeta ni te comprometes a nada.</p>
+    </div>
+    <div style="text-align:center"><button class="btn btn-primary btn-lg" onclick="openFlow()">Cotizar gratis</button></div>
+    <div style="text-align:center;margin-top:46px">
+      <b style="font-size:17px">📩 Recibe tips para ahorrar en tus seguros</b>
+      <form class="news" onsubmit="return subscribe(event)">
+        <input type="email" id="newsEmail" placeholder="tu@correo.com" required>
+        <button class="btn btn-primary" type="submit">Suscribirme</button>
+      </form>
+      <div id="newsMsg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">cotixo<span class="dot">.</span></div>
+        <p style="font-size:13.5px;color:#a9a4b8;max-width:260px">El multicotizador de seguros más simple de México. Compara, elige y asegúrate en minutos.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.1.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.1-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.1-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.1 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.2A6.6 6.6 0 1 0 18.6 12 6.6 6.6 0 0 0 12 5.4Zm0 10.9A4.3 4.3 0 1 1 16.3 12 4.3 4.3 0 0 1 12 16.3Zm6.8-11.2a1.5 1.5 0 1 1-1.5-1.5 1.5 1.5 0 0 1 1.5 1.5Z"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.2 2H21l-6.6 7.5L22 22h-6.8l-4.3-5.6L5.8 22H3l7-8L2.4 2h6.9l3.9 5.1L18.2 2Zm-1.2 18h1.5L7.1 3.6H5.5L17 20Z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.3 18V9.7H5.7V18h2.6Zm-1.3-9.4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM18.3 18v-4.6c0-2.5-1.3-3.6-3.1-3.6a2.7 2.7 0 0 0-2.4 1.3V9.7H10.2c0 .7 0 8.3 0 8.3h2.6v-4.6c0-.3 0-.5.1-.7a1.4 1.4 0 0 1 1.3-1c.9 0 1.3.7 1.3 1.7V18h2.6Z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Seguros</h4>
+        <a href="#" onclick="openFlow('auto');return false">Auto</a>
+        <a href="#" onclick="openFlow('hogar');return false">Hogar</a>
+        <a href="#" onclick="openFlow('vida');return false">Vida</a>
+        <a href="#" onclick="openFlow('gmm');return false">Gastos médicos</a>
+      </div>
+      <div>
+        <h4>Empresa</h4>
+        <a href="#">Nosotros</a>
+        <a href="#">Aseguradoras</a>
+        <a href="#">Blog</a>
+        <a href="#">Trabaja con nosotros</a>
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <a href="#">Preguntas frecuentes</a>
+        <a href="#">Contacto</a>
+        <a href="#">Aviso de privacidad</a>
+        <a href="#">Términos y condiciones</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <b style="color:#a9a4b8">cotixo seguros</b> es un prototipo demostrativo. Los nombres de aseguradoras y los precios mostrados son ilustrativos y no representan cotizaciones reales ni una oferta vinculante. cotixo actúa como comparador y agente; la contratación está sujeta a la aprobación de cada aseguradora. © 2026 cotixo. Hecho con cariño en México 🇲🇽
+    </div>
+  </div>
+</footer>
+
+<!-- ============ QUOTE FLOW OVERLAY ============ -->
+<div class="flow" id="flow">
+  <div class="flow-top">
+    <div class="flow-top-inner">
+      <div class="logo">cotixo<span class="dot" style="color:var(--salmon)">.</span></div>
+      <button class="flow-x" onclick="closeFlow()" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="progress"><div class="bar" id="progBar"></div></div>
+  </div>
+  <div class="flow-scroll" id="flowScroll">
+    <div class="flow-body" id="flowBody"></div>
+  </div>
+  <div class="flow-foot" id="flowFoot">
+    <div class="flow-foot-inner">
+      <button class="back" id="backBtn" onclick="back()">← Atrás</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="next()">Continuar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+var INSURERS = [
+  {name:'Quálitas',       short:'Q',    color:'#0a3aa6', rating:4.6, mult:0.92, ramos:['auto']},
+  {name:'GNP Seguros',    short:'GNP',  color:'#e10600', rating:4.7, mult:1.07, ramos:['auto','hogar','vida','gmm']},
+  {name:'AXA',            short:'AXA',  color:'#00008f', rating:4.5, mult:1.03, ramos:['auto','hogar','vida','gmm']},
+  {name:'Chubb',          short:'CB',   color:'#1b2a4a', rating:4.4, mult:1.10, ramos:['auto','hogar','vida','gmm']},
+  {name:'HDI Seguros',    short:'HDI',  color:'#0b8a3d', rating:4.3, mult:0.96, ramos:['auto','hogar','vida','gmm']},
+  {name:'Zurich',         short:'Z',    color:'#0049a8', rating:4.4, mult:1.05, ramos:['auto','hogar','vida','gmm']},
+  {name:'Mapfre',         short:'MAP',  color:'#d52b1e', rating:4.2, mult:0.95, ramos:['auto','hogar','vida','gmm']},
+  {name:'Seguros Sura',   short:'SURA', color:'#0033a1', rating:4.3, mult:0.99, ramos:['auto','hogar','vida','gmm']},
+  {name:'Inbursa',        short:'INB',  color:'#15569b', rating:4.0, mult:0.90, ramos:['auto','hogar','vida','gmm']},
+  {name:'Banorte',        short:'BN',   color:'#eb0029', rating:4.1, mult:0.97, ramos:['auto','vida','gmm']},
+  {name:'BBVA',           short:'BBVA', color:'#004481', rating:4.2, mult:1.02, ramos:['hogar','vida','gmm']},
+  {name:'Banamex',        short:'BMX',  color:'#0a4ea2', rating:4.0, mult:0.98, ramos:['vida','gmm']},
+  {name:'Primero',        short:'PS',   color:'#e87722', rating:3.9, mult:0.85, ramos:['auto','hogar','vida']}
+];
+var BASE = {auto:12000, hogar:3800, vida:7200, gmm:24000};
+var RAMO = {
+  auto:{label:'Auto', icon:'<path d="M5 16h14M5 16l1.5-5A2 2 0 0 1 8.4 9.6h7.2a2 2 0 0 1 1.9 1.4L19 16M5 16v2m14-2v2"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/>'},
+  hogar:{label:'Hogar', icon:'<path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>'},
+  vida:{label:'Vida', icon:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/>'},
+  gmm:{label:'Gastos médicos', icon:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="M12 9v6M9 12h6"/>'}
+};
+function hashStr(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}return h;}
+function mono(c,t,cls){return '<div class="'+(cls||'q-mono')+'" style="background:'+c+'">'+t+'</div>';}
+function money(n){return '$'+Number(n).toLocaleString('es-MX');}
+function svgIc(inner){return '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>';}
+
+/* ============ STATE ============ */
+var state = {ramos:[], hasAccount:null, answers:{}, personal:{}, steps:[], idx:0, results:{}, activeTab:null, sortBy:'precio', selected:null};
+
+/* ============ NAV / MISC ============ */
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+function closeMenu(){document.getElementById('navLinks').classList.remove('open');}
+function subscribe(e){e.preventDefault();var em=document.getElementById('newsEmail').value;document.getElementById('newsMsg').textContent='¡Gracias! Te suscribimos con '+em+' 🎉';document.getElementById('newsEmail').value='';return false;}
+
+/* build insurer grid on homepage */
+(function(){
+  var g=document.getElementById('insGrid');var html='';
+  for(var i=0;i<INSURERS.length;i++){var x=INSURERS[i];
+    html+='<div class="ins-chip">'+mono(x.color,x.short,'ins-mono')+'<small>'+x.name+'</small></div>';}
+  g.innerHTML=html;
+})();
+
+/* ============ FLOW CONTROL ============ */
+function defaultAns(r){
+  if(r==='auto')return {marca:'Nissan',modelo:'',anio:'2022',cp:'',uso:'Particular',cobertura:'Amplia'};
+  if(r==='hogar')return {tipo:'Casa',ocupacion:'Propietario',valor:'1500000',cp:''};
+  if(r==='vida')return {edad:'35',sexo:'Hombre',fuma:'No',suma:'1000000'};
+  if(r==='gmm')return {edad:'35',fuma:'No',nivel:'Intermedio',deducible:'25000'};
+  return {};
+}
+function openFlow(preRamo){
+  state={ramos:[], hasAccount:null, answers:{}, personal:{}, steps:[], idx:0, results:{}, activeTab:null, sortBy:'precio', selected:null};
+  if(preRamo){state.ramos=[preRamo];state.answers[preRamo]=defaultAns(preRamo);}
+  rebuildSteps();
+  document.getElementById('flow').classList.add('open');
+  document.body.style.overflow='hidden';
+  closeMenu();
+  renderStep();
+}
+function closeFlow(){document.getElementById('flow').classList.remove('open');document.body.style.overflow='';}
+function rebuildSteps(){
+  var s=['ramo','account'];
+  for(var i=0;i<state.ramos.length;i++)s.push('q_'+state.ramos[i]);
+  if(state.hasAccount!==true)s.push('personal');
+  state.steps=s;
+  if(state.idx>=s.length)state.idx=s.length-1;
+}
+function setProg(p){document.getElementById('progBar').style.width=p+'%';}
+
+function renderStep(){
+  var cur=state.steps[state.idx];
+  var body=document.getElementById('flowBody');
+  document.getElementById('flowFoot').style.display='';
+  document.getElementById('backBtn').style.visibility = state.idx===0 ? 'hidden':'visible';
+  document.getElementById('nextBtn').textContent = (state.idx===state.steps.length-1) ? 'Ver cotizaciones →' : 'Continuar';
+  setProg(Math.round((state.idx)/(state.steps.length)*100)+5);
+  document.getElementById('flowScroll').scrollTop=0;
+  var H='';
+  if(cur==='ramo')H=stepRamo();
+  else if(cur==='account')H=stepAccount();
+  else if(cur.indexOf('q_')===0)H=stepQuestions(cur.slice(2));
+  else if(cur==='personal')H=stepPersonal();
+  body.innerHTML=H;
+  bindStep(cur);
+}
+function assistant(title,sub){
+  var face='<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="21" r="2.4" fill="#fff" stroke="none"/><circle cx="29" cy="21" r="2.4" fill="#fff" stroke="none"/><path d="M18 28 Q24 33 30 28"/></svg>';
+  return '<div class="assistant"><div class="ava">'+face+'</div>'+
+  '<div class="bubble"><h2>'+title+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'</div></div>';
+}
+
+/* ---- STEP: ramo selection ---- */
+function stepRamo(){
+  var keys=['auto','hogar','vida','gmm'];var cards='';
+  for(var i=0;i<keys.length;i++){var k=keys[i];var sel=state.ramos.indexOf(k)>=0;
+    cards+='<div class="opt'+(sel?' sel':'')+'" data-ramo="'+k+'" onclick="toggleRamo(\''+k+'\')">'+
+      '<div class="chk"></div>'+
+      '<div class="oic">'+svgIc(RAMO[k].icon)+'</div>'+
+      '<div><b>'+RAMO[k].label+'</b><small>'+ramoSub(k)+'</small></div></div>';
+  }
+  var ad= state.ramos.length>1 ? '<div class="flow-note">🎉 ¡Genial! Por elegir '+state.ramos.length+' seguros aplicaremos un <b style="margin:0 3px">descuento de paquete del 15%</b>.</div>'
+        : '<div class="flow-note">💡 Selecciona más de 1 y obtén beneficios y descuentos por paquete.</div>';
+  return assistant('Hola, soy Mar 👋 ¿Qué te gustaría asegurar?','Puedes elegir uno o varios. Yo me encargo de comparar las aseguradoras por ti.')+
+    '<div class="opt-grid">'+cards+'</div>'+ad;
+}
+function ramoSub(k){return k==='auto'?'Tu coche y terceros':k==='hogar'?'Casa y contenidos':k==='vida'?'Para los que amas':'Hospital y médicos';}
+function toggleRamo(k){
+  var i=state.ramos.indexOf(k);
+  if(i>=0){state.ramos.splice(i,1);delete state.answers[k];}
+  else{state.ramos.push(k);if(!state.answers[k])state.answers[k]=defaultAns(k);}
+  renderStep();
+}
+
+/* ---- STEP: account ---- */
+function stepAccount(){
+  return assistant('¿Ya tienes una cuenta en cotixo?','Si ya eres cliente puedes iniciar sesión para que todo sea más rápido.')+
+   '<div class="opt-grid">'+
+    '<div class="opt'+(state.hasAccount===true?' sel':'')+'" onclick="setAccount(true)"><div class="chk"></div><div class="oic">'+svgIc('<path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>')+'</div><div><b>Sí, iniciar sesión</b><small>Ya soy cliente</small></div></div>'+
+    '<div class="opt'+(state.hasAccount===false?' sel':'')+'" onclick="setAccount(false)"><div class="chk"></div><div class="oic">'+svgIc('<path d="M12 5v14M5 12h14"/>')+'</div><div><b>No, continuar</b><small>Cotizar sin cuenta</small></div></div>'+
+   '</div>'+
+   (state.hasAccount===true?'<div class="flow-note">✅ Demo: simularemos que ya iniciaste sesión, así que omitiremos tus datos personales.</div>':'');
+}
+function setAccount(v){state.hasAccount=v;rebuildSteps();renderStep();}
+
+/* ---- STEP: questions per ramo ---- */
+function stepQuestions(r){
+  var a=state.answers[r]||defaultAns(r);state.answers[r]=a;
+  var t=RAMO[r].label;var H=assistant('Cuéntame sobre tu seguro de '+t,'Entre más preciso, mejor será tu comparación. Puse algunos valores de ejemplo que puedes cambiar.');
+  if(r==='auto'){
+    H+=seg('Cobertura',['Amplia','Limitada','RC'],a.cobertura,'cobertura',r,['Cubre casi todo','Robo + RC','Solo a terceros']);
+    H+='<div class="row2">'+sel('Marca','marca',['Nissan','Volkswagen','Chevrolet','Toyota','Kia','Mazda','Honda','Ford','SEAT','Hyundai','Otra'],a.marca,r)+
+        field('Modelo / versión','modelo','text',a.modelo,r,'Ej. Versa Sense')+'</div>';
+    H+='<div class="row2">'+sel('Año',anios(),'anio',a.anio,r,true)+field('Código postal','cp','text',a.cp,r,'Ej. 03100')+'</div>';
+    H+=sel('Uso del vehículo','uso',['Particular','Comercial'],a.uso,r);
+  } else if(r==='hogar'){
+    H+=seg('Tipo de inmueble',['Casa','Departamento'],a.tipo,'tipo',r);
+    H+=seg('¿Eres...?',['Propietario','Inquilino'],a.ocupacion,'ocupacion',r);
+    H+='<div class="row2">'+selV('Valor aproximado','valor',[['800000','Hasta $800,000'],['1500000','$800k – $2M'],['3000000','$2M – $4M'],['6000000','Más de $4M']],a.valor,r)+
+        field('Código postal','cp','text',a.cp,r,'Ej. 64000')+'</div>';
+  } else if(r==='vida'){
+    H+='<div class="row2">'+field('Edad','edad','number',a.edad,r,'Ej. 35')+sel('Sexo','sexo',['Hombre','Mujer'],a.sexo,r)+'</div>';
+    H+=seg('¿Fumas?',['No','Sí'],a.fuma,'fuma',r);
+    H+=selV('Suma asegurada','suma',[['500000','$500,000'],['1000000','$1,000,000'],['2000000','$2,000,000'],['5000000','$5,000,000']],a.suma,r);
+  } else if(r==='gmm'){
+    H+=field('Edad','edad','number',a.edad,r,'Ej. 35');
+    H+=seg('¿Fumas?',['No','Sí'],a.fuma,'fuma',r);
+    H+=seg('Nivel hospitalario',['Básico','Intermedio','Alto'],a.nivel,'nivel',r);
+    H+=selV('Deducible','deducible',[['10000','$10,000'],['25000','$25,000'],['50000','$50,000']],a.deducible,r);
+  }
+  return H;
+}
+function anios(){var y=[];for(var i=2026;i>=2010;i--)y.push(String(i));return y;}
+
+/* ---- STEP: personal ---- */
+function stepPersonal(){
+  var p=state.personal;
+  return assistant('Casi listo ✨ Necesito unos datos tuyos','Solo para enviarte tu comparación y que un asesor pueda contactarte.')+
+   '<div class="row2">'+field('Nombre(s)','nombre','text',p.nombre,'personal','Tu nombre')+field('Apellidos','apellido','text',p.apellido,'personal','Tus apellidos')+'</div>'+
+   '<div class="row2">'+field('Fecha de nacimiento','dob','date',p.dob,'personal')+field('Correo electrónico','email','email',p.email,'personal','tu@correo.com')+'</div>'+
+   field('Calle y número','calle','text',p.calle,'personal','Calle, número, colonia')+
+   '<div class="row2">'+field('Ciudad','ciudad','text',p.ciudad,'personal','Ciudad')+field('Estado','estado','text',p.estado,'personal','Estado')+'</div>';
+}
+
+/* ---- field builders ---- */
+function field(label,key,type,val,scope,ph){
+  return '<div class="field"><label>'+label+'</label><input type="'+type+'" data-key="'+key+'" data-scope="'+scope+'" value="'+(val||'')+'" placeholder="'+(ph||'')+'"></div>';
+}
+function sel(label,key,opts,val,scope,plain){
+  // supports sel(label,key,optsArray,val,scope) OR sel(label,optsArray,key,val,scope,true)
+  if(plain===true){ // signature: sel(label, optsArray, key, val, scope, true)
+    var o2=key;var k2=opts;var v2=val;var sc2=scope;
+    return buildSelect(label,k2,o2,v2,sc2);
+  }
+  return buildSelect(label,key,opts,val,scope);
+}
+function buildSelect(label,key,opts,val,scope){
+  var o='';for(var i=0;i<opts.length;i++){o+='<option'+(opts[i]===val?' selected':'')+'>'+opts[i]+'</option>';}
+  return '<div class="field"><label>'+label+'</label><select data-key="'+key+'" data-scope="'+scope+'">'+o+'</select></div>';
+}
+function selV(label,key,pairs,val,scope){
+  var o='';for(var i=0;i<pairs.length;i++){o+='<option value="'+pairs[i][0]+'"'+(pairs[i][0]===val?' selected':'')+'>'+pairs[i][1]+'</option>';}
+  return '<div class="field"><label>'+label+'</label><select data-key="'+key+'" data-scope="'+scope+'">'+o+'</select></div>';
+}
+function seg(label,opts,val,key,scope,subs){
+  var s='';for(var i=0;i<opts.length;i++){
+    s+='<div class="sg'+(opts[i]===val?' sel':'')+'" data-key="'+key+'" data-scope="'+scope+'" data-val="'+opts[i]+'" onclick="pickSeg(this)">'+opts[i]+(subs?'<br><small style="font-weight:500;opacity:.7">'+subs[i]+'</small>':'')+'</div>';
+  }
+  return '<div class="field"><label>'+label+'</label><div class="seg">'+s+'</div></div>';
+}
+function pickSeg(el){
+  var sib=el.parentNode.querySelectorAll('.sg');for(var i=0;i<sib.length;i++)sib[i].classList.remove('sel');
+  el.classList.add('sel');
+  var scope=el.getAttribute('data-scope'),key=el.getAttribute('data-key'),val=el.getAttribute('data-val');
+  if(scope==='personal')state.personal[key]=val;else state.answers[scope][key]=val;
+}
+function bindStep(cur){
+  var inp=document.querySelectorAll('#flowBody input,#flowBody select');
+  for(var i=0;i<inp.length;i++){
+    inp[i].addEventListener('change',function(){
+      var sc=this.getAttribute('data-scope'),k=this.getAttribute('data-key');if(!sc||!k)return;
+      if(sc==='personal')state.personal[k]=this.value;else{if(!state.answers[sc])state.answers[sc]={};state.answers[sc][k]=this.value;}
+    });
+  }
+}
+
+/* collect + validate before next */
+function collect(cur){
+  if(cur==='ramo'){if(state.ramos.length===0){flash('Selecciona al menos un seguro 🙂');return false;}return true;}
+  if(cur==='account'){if(state.hasAccount===null){flash('Elige una opción para continuar');return false;}return true;}
+  if(cur==='personal'){
+    var p=state.personal;
+    if(!p.nombre||!p.email){flash('Necesito al menos tu nombre y correo');return false;}
+    return true;
+  }
+  return true;
+}
+function flash(msg){
+  var n=document.getElementById('nextBtn');var old=n.textContent;n.textContent=msg;n.style.background='#F2604F';
+  setTimeout(function(){n.textContent=old;n.style.background='';},1500);
+}
+
+function next(){
+  var cur=state.steps[state.idx];
+  if(!collect(cur))return;
+  if(cur==='ramo'||cur==='account')rebuildSteps();
+  if(state.idx<state.steps.length-1){state.idx++;renderStep();}
+  else{showResults();}
+}
+function back(){if(state.idx>0){state.idx--;renderStep();}}
+
+/* ============ QUOTE ENGINE ============ */
+function computeQuotes(ramo){
+  var a=state.answers[ramo]||defaultAns(ramo);
+  var bundle=state.ramos.length>1;
+  var out=[];
+  for(var i=0;i<INSURERS.length;i++){
+    var ins=INSURERS[i];if(ins.ramos.indexOf(ramo)<0)continue;if(window.__activeProviders&&!window.__activeProviders.has(ins.name))continue;
+    var p=BASE[ramo]*ins.mult;
+    var coverage='',deducible='—',plan='',features=[];
+    if(ramo==='auto'){
+      var cov=a.cobertura||'Amplia';
+      var cm=cov==='Amplia'?1:cov==='Limitada'?0.62:0.34;
+      var yr=parseInt(a.anio||'2022',10);var yf=Math.min(1.35,Math.max(0.7,0.7+(yr-2010)*0.04));
+      var uso=a.uso==='Comercial'?1.25:1;
+      p*=cm*yf*uso;
+      coverage=cov==='Amplia'?'Amplia':cov==='Limitada'?'Limitada':'Resp. Civil';
+      deducible=cov==='RC'?'No aplica':(cov==='Amplia'?'5% daños · 10% robo':'10% daños');
+      plan=cov==='Amplia'?'Cobertura Amplia':cov==='Limitada'?'Cobertura Limitada':'Responsabilidad Civil';
+      features=cov==='RC'?['Daños a terceros','Gastos médicos','Asistencia vial']
+              :cov==='Limitada'?['Robo total','RC','Gastos médicos','Asistencia']
+              :['Daños materiales','Robo total','RC','Gastos médicos','Asistencia 24/7','Auto sustituto'];
+    }else if(ramo==='hogar'){
+      var valor=parseInt(a.valor||'1500000',10);
+      var tipo=a.tipo==='Casa'?1.1:1;var occ=a.ocupacion==='Inquilino'?0.7:1;
+      p*=(valor/1500000)*tipo*occ;
+      coverage=a.ocupacion==='Inquilino'?'Contenidos':'Inmueble + contenidos';
+      deducible='2% del valor';plan='Hogar Protegido';
+      features=['Incendio','Robo','Daños por agua','RC familiar','Sismo (opc.)','Asistencia hogar'];
+    }else if(ramo==='vida'){
+      var suma=parseInt(a.suma||'1000000',10);var edad=parseInt(a.edad||'35',10);
+      var af=Math.min(3,Math.max(0.5,0.6+(edad-25)*0.03));var sf=a.fuma==='Sí'?1.4:1;
+      p*=(suma/1000000)*af*sf;
+      coverage=money(suma);deducible='—';plan='Vida Término 20';
+      features=['Fallecimiento','Invalidez total','Doble por accidente','Vigencia 20 años'];
+    }else{
+      var edadg=parseInt(a.edad||'35',10);var afg=Math.min(3,Math.max(0.6,0.7+(edadg-25)*0.03));
+      var sfg=a.fuma==='Sí'?1.3:1;var nivel=a.nivel||'Intermedio';
+      var nm=nivel==='Básico'?0.8:nivel==='Alto'?1.3:1;
+      var ded=parseInt(a.deducible||'25000',10);var dm=ded<=10000?1.1:ded>=50000?0.85:1;
+      p*=afg*sfg*nm*dm;
+      coverage='Nivel '+nivel;deducible=money(ded);plan='GMM '+nivel;
+      features=['Hospitalización','Cirugías','Honorarios médicos','Medicamentos','Emergencias','Red de hospitales'];
+    }
+    var j=0.92+(hashStr(ins.name+ramo)%16)/100;
+    p*=j;if(bundle)p*=0.85;
+    var annual=Math.round(p/50)*50;var monthly=Math.round(annual/12/5)*5;
+    out.push({insurer:ins,annual:annual,monthly:monthly,coverage:coverage,deducible:deducible,plan:plan,features:features,rating:ins.rating});
+  }
+  return out;
+}
+
+function showResults(){
+  state.results={};
+  for(var i=0;i<state.ramos.length;i++){state.results[state.ramos[i]]=computeQuotes(state.ramos[i]);}
+  state.activeTab=state.ramos[0];
+  document.getElementById('flowFoot').style.display='none';
+  setProg(100);
+  renderResults();
+}
+function sortQuotes(arr){
+  var a=arr.slice();
+  if(state.sortBy==='precio')a.sort(function(x,y){return x.annual-y.annual;});
+  else if(state.sortBy==='rating')a.sort(function(x,y){return y.rating-x.rating;});
+  return a;
+}
+function renderResults(){
+  var ramo=state.activeTab;var list=sortQuotes(state.results[ramo]);
+  var cheapest=Math.min.apply(null,state.results[ramo].map(function(q){return q.annual;}));
+  var bestRate=Math.max.apply(null,state.results[ramo].map(function(q){return q.rating;}));
+  var bundle=state.ramos.length>1;
+  var H='<div class="res-head"><h2>Encontramos '+list.length+' opciones para ti</h2>'+
+        '<p>Cotizaciones de seguro de <b>'+RAMO[ramo].label+'</b> · ordenadas por '+(state.sortBy==='precio'?'mejor precio':'calificación')+'</p>'+
+        (bundle?'<div class="res-bundle">🎉 Descuento de paquete -15% aplicado a todos tus seguros</div>':'')+'</div>';
+  // tabs
+  if(state.ramos.length>1){
+    H+='<div class="res-tabs">';
+    for(var t=0;t<state.ramos.length;t++){var rk=state.ramos[t];
+      H+='<div class="res-tab'+(rk===ramo?' sel':'')+'" onclick="switchTab(\''+rk+'\')"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+RAMO[rk].icon+'</svg>'+RAMO[rk].label+'</div>';}
+    H+='</div>';
+  }
+  H+='<div class="res-sort">Ordenar por <select onchange="state.sortBy=this.value;renderResults()"><option value="precio"'+(state.sortBy==='precio'?' selected':'')+'>Mejor precio</option><option value="rating"'+(state.sortBy==='rating'?' selected':'')+'>Mejor calificación</option></select></div>';
+  for(var i=0;i<list.length;i++){
+    var q=list[i];var ins=q.insurer;
+    var isCheap=q.annual===cheapest;var isTop=q.rating===bestRate;
+    var chips='';for(var f=0;f<Math.min(3,q.features.length);f++)chips+='<span>'+q.features[f]+'</span>';
+    if(q.features.length>3)chips+='<span>+'+(q.features.length-3)+' más</span>';
+    H+='<div class="qcard'+(isCheap?' top':'')+'">'+
+      (isCheap?'<div class="qbadge">★ Mejor precio</div>':'')+
+      (isTop&&!isCheap?'<div class="qbadge rate">Mejor calificación</div>':'')+
+      '<div class="q-left">'+mono(ins.color,ins.short)+
+        '<div class="q-name"><b>'+ins.name+'</b><div class="rt">'+stars(ins.rating)+'<small>'+ins.rating.toFixed(1)+'</small></div></div></div>'+
+      '<div class="q-mid"><div class="q-plan">'+q.plan+'</div><div class="q-chips">'+chips+'</div>'+
+        '<div class="q-det">Cobertura: '+q.coverage+' · Deducible: '+q.deducible+'</div></div>'+
+      '<div class="q-right"><div class="q-price"><b>'+money(q.monthly)+'</b><span class="mo">/mes</span><div class="yr">'+money(q.annual)+' al año</div></div>'+
+        '<button class="btn btn-primary" onclick="selectQuote(\''+ramo+'\','+state.results[ramo].indexOf(q)+')">Elegir</button></div>'+
+    '</div>';
+  }
+  H+='<div class="demo-flag">Precios ilustrativos generados a partir de tus respuestas. En producción, estos datos llegarían en tiempo real vía las APIs de cada aseguradora.</div>';
+  H+='<div style="text-align:center;margin-top:18px"><button class="back" style="color:var(--ink-soft)" onclick="state.idx=state.steps.length-1;document.getElementById(\'flowFoot\').style.display=\'\';renderStep()">← Modificar mis respuestas</button></div>';
+  document.getElementById('flowBody').innerHTML=H;
+  document.getElementById('flowScroll').scrollTop=0;
+}
+function switchTab(r){state.activeTab=r;renderResults();}
+function stars(r){var full=Math.round(r);var s='';for(var i=0;i<5;i++)s+=i<full?'★':'☆';return s;}
+
+/* ---- select a quote -> confirmation (lead) ---- */
+function selectQuote(ramo,idx){
+  state.selected={ramo:ramo,quote:state.results[ramo][idx]};
+  renderConfirm();
+}
+function renderConfirm(){
+  var q=state.selected.quote;var ramo=state.selected.ramo;
+  var nombre=state.personal.nombre||'¡Hola!';
+  var H='<div class="confirm">'+
+    '<div class="ok">'+svgIc('<path d="M5 13l4 4L19 7" stroke="#fff"/>')+'</div>'+
+    '<h2>'+(state.personal.nombre?'¡Listo, '+nombre+'!':'¡Excelente elección!')+'</h2>'+
+    '<p>Reservamos tu cotización de <b>'+q.insurer.name+'</b>. Un asesor te contactará muy pronto para afinar los detalles y emitir tu póliza.</p>'+
+    '<div class="summary">'+
+      '<div class="sr"><span>Seguro</span><b>'+RAMO[ramo].label+'</b></div>'+
+      '<div class="sr"><span>Aseguradora</span><b>'+q.insurer.name+'</b></div>'+
+      '<div class="sr"><span>Plan</span><b>'+q.plan+'</b></div>'+
+      '<div class="sr"><span>Cobertura</span><b>'+q.coverage+'</b></div>'+
+      '<div class="sr"><span>Deducible</span><b>'+q.deducible+'</b></div>'+
+      '<div class="sr"><span>Precio</span><b>'+money(q.monthly)+'/mes · '+money(q.annual)+' al año</b></div>'+
+    '</div>'+
+    '<div class="cbtns">'+
+      '<button class="btn btn-primary btn-lg btn-block" onclick="contratar()">Contratar ahora</button>'+
+      '<button class="btn btn-ghost btn-block" onclick="closeFlow()">Volver al inicio</button>'+
+    '</div>'+
+    '<div class="lead-note">📋 Registramos tu solicitud como <b>lead #'+(1000+Math.floor(Math.random()*9000))+'</b> y notificamos a un asesor (demo). En producción esto también se enviaría al CRM y dispararía un correo de confirmación.</div>'+
+  '</div>';
+  document.getElementById('flowBody').innerHTML=H;
+  document.getElementById('flowScroll').scrollTop=0;
+}
+function contratar(){
+  var q=state.selected.quote;var ramo=state.selected.ramo;
+  var folio='COTIXO-'+Math.floor(100000+Math.random()*900000);
+  var H='<div class="confirm">'+
+    '<div class="ok" style="background:var(--salmon)">'+svgIc('<path d="M5 13l4 4L19 7" stroke="#fff"/>')+'</div>'+
+    '<h2>¡Felicidades! 🎉</h2>'+
+    '<p>Tu póliza de <b>'+RAMO[ramo].label+'</b> con <b>'+q.insurer.name+'</b> está en proceso de emisión. Te enviamos los detalles a <b>'+(state.personal.email||'tu correo')+'</b>.</p>'+
+    '<div class="summary">'+
+      '<div class="sr"><span>Folio</span><b>'+folio+'</b></div>'+
+      '<div class="sr"><span>Plan</span><b>'+q.plan+'</b></div>'+
+      '<div class="sr"><span>Pago</span><b>'+money(q.monthly)+' / mes</b></div>'+
+      '<div class="sr"><span>Estado</span><b style="color:var(--green)">En proceso ✓</b></div>'+
+    '</div>'+
+    '<div class="cbtns"><button class="btn btn-primary btn-lg btn-block" onclick="closeFlow()">Finalizar</button></div>'+
+    '<div class="lead-note">Esto es una demostración: no se realizó ningún cargo. En producción aquí se integraría la pasarela de pago y la emisión real con la aseguradora.</div>'+
+  '</div>';
+  document.getElementById('flowBody').innerHTML=H;
+  document.getElementById('flowScroll').scrollTop=0;
+}
+
+/* close flow on ESC */
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeFlow();});
+</script>
+<script src="/cotixo-api.js"></script>
+</body>
+</html>

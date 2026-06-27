@@ -1,0 +1,16 @@
+{
+  "name": "cotixo",
+  "version": "0.2.0",
+  "private": true,
+  "description": "cotixo — multicotizador de seguros (prototipo full-stack, sin dependencias)",
+  "type": "commonjs",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "seed": "node server/seed.js",
+    "reset": "node server/seed.js --reset",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {}
+}

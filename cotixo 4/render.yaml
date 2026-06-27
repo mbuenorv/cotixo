@@ -1,0 +1,19 @@
+# Configuración para desplegar cotixo en Render (https://render.com)
+# En Render: New + → "Blueprint" → conecta tu repositorio → Apply.
+services:
+  - type: web
+    name: cotixo
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server/index.js
+    autoDeploy: true
+    envVars:
+      - key: COTIXO_SECRET
+        generateValue: true          # secreto de sesión generado automáticamente
+      - key: COTIXO_AGENT_EMAIL
+        sync: false                  # tu correo (para recibir avisos de nuevos clientes)
+      - key: COTIXO_RESEND_KEY
+        sync: false                  # API key de Resend (envío de correos)
+      - key: COTIXO_FROM_EMAIL
+        sync: false                  # opcional: remitente verificado
